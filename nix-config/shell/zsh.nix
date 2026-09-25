@@ -22,6 +22,10 @@
       # Load environment variables (API keys, etc.)
       [ -f ~/.env/env.sh ] && source ~/.env/env.sh
 
+      # homebrew (arm prefix) - nix-homebrew with enableRosetta also creates an
+      # intel prefix at /usr/local, which is what `brew` resolved to without this
+      eval "$(/opt/homebrew/bin/brew shellenv)"
+
       # homebrew share path
       export XDG_DATA_DIRS=$XDG_DATA_DIRS:/opt/homebrew/share
 
