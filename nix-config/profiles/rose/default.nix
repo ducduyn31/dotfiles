@@ -35,6 +35,21 @@ with inputs;
               configureFlags = old.configureFlags ++ ["--enable-jemalloc"];
             });
           })
+          # Atlassian Teamwork Graph CLI isn't in nixpkgs; it ships prebuilt
+          # binaries only. Bump version + hash from
+          # https://teamwork-graph.atlassian.com/cli/manifest.json
+          (final: prev: {
+            twg = prev.stdenvNoCC.mkDerivation rec {
+              pname = "twg";
+              version = "1.3.8";
+              src = prev.fetchurl {
+                url = "https://teamwork-graph.atlassian.com/cli/twg-darwin-arm64-v${version}";
+                hash = "sha256-EC94ZcmNlOrQ/3mb3VVsodXngkDUpDG9Z+Dzbcy0USQ=";
+              };
+              dontUnpack = true;
+              installPhase = "install -Dm755 $src $out/bin/twg";
+            };
+          })
         ];
 
         # Drop both when nix-darwin fixes it upstream.
@@ -126,6 +141,7 @@ with inputs;
                   glow
                   delta
                   worktrunk
+                  twg
 
                   # Java
                   # jdk21_headless
