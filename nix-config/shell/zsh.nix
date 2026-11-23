@@ -35,19 +35,6 @@
       # silently fails to create the session. Use a short dir instead.
       export ZELLIJ_SOCKET_DIR="/tmp/zellij"
 
-      # Fix volta in Claude Code sessions (non-interactive login shell)
-      # Volta sets _VOLTA_TOOL_RECURSION and injects tools/image paths when launching
-      # node apps, which bypasses shim-based per-project version resolution
-      if [[ -n "$CLAUDECODE" ]] && command -v volta &> /dev/null; then
-        export VOLTA_HOME="$HOME/.volta"
-        unset _VOLTA_TOOL_RECURSION
-        # volta run ensures correct project-level version resolution
-        alias yarn='volta run yarn'
-        alias node='volta run node'
-        alias npm='volta run npm'
-        alias npx='volta run npx'
-        alias pnpm='volta run pnpm'
-      fi
     '';
 
     initContent = ''
@@ -95,17 +82,6 @@
         eval "$(wt config shell init zsh)"
       fi
 
-      # Set up volta — strip resolved tool paths so shims take priority
-      # (volta injects tools/image paths when launching node apps like Claude Code)
-      if command -v volta &> /dev/null; then
-        export VOLTA_HOME="$HOME/.volta"
-        export PATH="$(echo "$PATH" | tr ':' '\n' | grep -v '\.volta/tools/image' | tr '\n' ':' | sed 's/:$//')"
-        export PATH="$VOLTA_HOME/bin:$PATH"
-        # Unset recursion guard only in Claude Code sessions so shims can resolve
-        if [[ -n "$CLAUDECODE" ]]; then
-          unset _VOLTA_TOOL_RECURSION
-        fi
-      fi
     '';
 
     shellAliases = {

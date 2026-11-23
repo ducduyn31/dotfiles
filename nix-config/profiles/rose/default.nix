@@ -136,7 +136,6 @@ with inputs;
               in
                 with pkgs; [
                   # AI
-                  agent-browser
                   herdr
                   glow
                   delta
@@ -148,7 +147,6 @@ with inputs;
 
                   # Javascript
                   # pnpm
-                  volta
                   bun
                   # supabase-cli
                   # codex

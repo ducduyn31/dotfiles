@@ -35,7 +35,7 @@
       curl # HTTP client
       httpie # HTTP client
       unixtools.watch
-      tmate # Terminal sharing
+      # tmate # Terminal sharing
       tealdeer # Better man pages
       stow # Symlink Manager
       # flyctl # Fly.io CLI

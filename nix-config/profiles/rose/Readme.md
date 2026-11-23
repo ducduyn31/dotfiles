@@ -7,7 +7,7 @@ The **rose** profile is a comprehensive development environment designed for ful
 ### Development Languages & Runtimes
 
 - **Java**: OpenJDK 21 (headless)
-- **JavaScript/TypeScript**: pnpm, volta (Node.js version manager), bun
+- **JavaScript/TypeScript**: pnpm, bun (Node.js versions via mise)
 - **Python**: pyenv, Python 3, poetry, uv
 - **Go**: Full Go toolchain with development tools
 
