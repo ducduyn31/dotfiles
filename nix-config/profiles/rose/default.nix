@@ -145,23 +145,19 @@ with inputs;
                   # Java
                   # jdk21_headless
 
+                  # Python
+                  uv
+
                   # Javascript
                   # pnpm
-                  bun
                   # supabase-cli
                   # codex
-
-                  # Python
-                  pyenv
-                  python3
-                  uv
 
                   # Security
                   # sherlock
                   # exiftool
 
                   # Golang
-                  go
                   air
                   gotestsum
                   delve
@@ -173,10 +169,8 @@ with inputs;
                   buf
 
                   # Rust
-                  rustc
                   alejandra
                   watchexec
-                  rustup
 
                   # Lua
                   luarocks
@@ -190,13 +184,8 @@ with inputs;
                   awscli2
                   openfortivpn
                   # azure-cli
-                  pulumi
-                  pulumiPackages.pulumi-nodejs
                   ssm-session-manager-plugin
-                  tenv # Including terraform and terragrunt
                   trivy
-                  kubectl
-                  kubernetes-helm
                   helmfile
                   k9s
                   kustomize
@@ -218,13 +207,27 @@ with inputs;
                   # perl
                 ];
 
-              programs = {
-                go = {
-                  enable = true;
-                };
+              programs.zen-browser.enable = true;
 
-                zen-browser.enable = true;
+              programs.mise.globalConfig.tools = {
+                java = "temurin-25";
+                "npm:@luxuryescapes/cli" = "latest";
+                bun = "latest";
+                python = "latest";
+                go = "latest";
+                rust = "latest";
+                terraform = "latest";
+                terragrunt = "latest";
+                pulumi = "latest";
+                kubectl = "latest";
+                helm = "latest";
               };
+
+              home.activation.miseInstall = config.lib.dag.entryAfter ["writeBoundary"] ''
+                export PATH="$PATH:/usr/bin"
+                run ${config.programs.mise.package}/bin/mise install --yes \
+                  || echo "mise install failed; run it manually"
+              '';
 
               home.sessionVariables = {
                 GOPATH = "${config.home.homeDirectory}/go";
