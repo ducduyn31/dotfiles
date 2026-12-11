@@ -73,8 +73,9 @@
       fi
 
       # Set up tailscale completion
-      if command -v tailscale &> /dev/null; then
-        eval "$(tailscale completion zsh)"
+      if command -v tailscale &> /dev/null && _ts_comp="$(tailscale completion zsh 2>/dev/null)"; then
+        eval "$_ts_comp"
+        unset _ts_comp
       fi
 
       # Set up worktrunk shell integration (enables wt to cd the shell)
