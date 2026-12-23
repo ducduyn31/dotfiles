@@ -25,6 +25,7 @@
       coreutils
       go-task
       rsync
+      vhs
 
       # Utils for cli
       tree # Directory listing
