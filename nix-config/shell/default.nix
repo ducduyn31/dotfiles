@@ -34,7 +34,7 @@
       openssl # SSL/TLS toolkit
       wget # HTTP client
       curl # HTTP client
-      httpie # HTTP client
+      xh # HTTP client
       unixtools.watch
       # tmate # Terminal sharing
       tealdeer # Better man pages
